@@ -366,7 +366,9 @@ impl PatternStore {
         // Variable stats
         for (i, var) in variables.iter().enumerate() {
             while stats.variables.len() <= i {
-                stats.variables.push(VarSlotStats::new(stats.variables.len()));
+                stats
+                    .variables
+                    .push(VarSlotStats::new(stats.variables.len()));
             }
             stats.variables[i].update(var);
         }

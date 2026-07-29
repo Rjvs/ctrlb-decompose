@@ -821,7 +821,7 @@ mod tests {
         let log_message8 = "<61>Jun 07 20:43:20 schneider8168 at[32]: You can't reboot the firewall without compressing the open-source AGP port!";
         let log_message9 = "INFO: Transaction completed successfully ✅. Amount: 150.75";
         let log_message10 = "E, [2025-03-13T10:01:32.963914 #1] ERROR -- : [7a7830d4888b86944a923fae] [45041ab2] This job will only processed if transaction is commited within next 239.24693170215542 minutes [batch:c524a91c-4d76-4b72-be1a-fb6f3e9d389f9]";
-        let log_message11 = "[<TS>] {var1} (INFO) [Invista] fetchViewData {'view_id':'879cc438-d86b-4f5b-bb53-2fe1b2a7cd9d','client_group_ids':['b41ceb7c-5b5a-4c27-b68d-13e912760492','8128b4a3-6d61-4afb-af90-8a6da1989c30','a2e8c6b7-f872-4e67-b102-3ee1a4c30ad3','0a2425da-e48b-4a37-9ec5-07cf09213fa6','b48e27c1-257a-4c57-962a-1993ac9ad470'],'page':1,'size':25}";//"2025-03-08T20:57:47.764Z pid=1 tid=cdwh class=TrackingCrawlerSqs jid=29380774527379748873p07c INFO: start [batch:e709957f-9ebc-453a-9aa1-4eddeebd625814]";
+        let log_message11 = "[<TS>] {var1} (INFO) [Invista] fetchViewData {'view_id':'879cc438-d86b-4f5b-bb53-2fe1b2a7cd9d','client_group_ids':['b41ceb7c-5b5a-4c27-b68d-13e912760492','8128b4a3-6d61-4afb-af90-8a6da1989c30','a2e8c6b7-f872-4e67-b102-3ee1a4c30ad3','0a2425da-e48b-4a37-9ec5-07cf09213fa6','b48e27c1-257a-4c57-962a-1993ac9ad470'],'page':1,'size':25}"; //"2025-03-08T20:57:47.764Z pid=1 tid=cdwh class=TrackingCrawlerSqs jid=29380774527379748873p07c INFO: start [batch:e709957f-9ebc-453a-9aa1-4eddeebd625814]";
 
         {
             let (logtype, encoded_vars, dictionary_vars) =

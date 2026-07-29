@@ -128,11 +128,7 @@ fn pearson_correlation(a: &[u64], b: &[u64]) -> f64 {
     }
 
     let denom = (var_a * var_b).sqrt();
-    if denom < 1e-10 {
-        0.0
-    } else {
-        cov / denom
-    }
+    if denom < 1e-10 { 0.0 } else { cov / denom }
 }
 
 fn detect_shared_variables(a: &PatternStats, b: &PatternStats) -> Option<String> {

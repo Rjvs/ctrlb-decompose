@@ -18,17 +18,13 @@ static RE_ISO8601: Lazy<Regex> = Lazy::new(|| {
     Regex::new(r"\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:?\d{2})?").unwrap()
 });
 
-static RE_COMMON_LOG: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"\d{2}/[A-Z][a-z]{2}/\d{4}:\d{2}:\d{2}:\d{2} [+-]\d{4}").unwrap()
-});
+static RE_COMMON_LOG: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"\d{2}/[A-Z][a-z]{2}/\d{4}:\d{2}:\d{2}:\d{2} [+-]\d{4}").unwrap());
 
-static RE_SYSLOG: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"[A-Z][a-z]{2} [ \d]\d \d{2}:\d{2}:\d{2}").unwrap()
-});
+static RE_SYSLOG: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"[A-Z][a-z]{2} [ \d]\d \d{2}:\d{2}:\d{2}").unwrap());
 
-static RE_EPOCH: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"\b(1[0-9]{9}(\d{3})?)\b").unwrap()
-});
+static RE_EPOCH: Lazy<Regex> = Lazy::new(|| Regex::new(r"\b(1[0-9]{9}(\d{3})?)\b").unwrap());
 
 /// Extract the first timestamp found in a log line, returning the datetime and byte range.
 pub fn extract_timestamp(line: &str) -> Option<TimestampMatch> {
@@ -205,7 +201,10 @@ mod tests {
     fn test_syslog_format() {
         let line = "Jan 15 14:22:01 myhost sshd[1234]: Accepted publickey";
         let ts = extract_timestamp(line).unwrap();
-        assert_eq!(ts.datetime.format("%m-%d %H:%M:%S").to_string(), "01-15 14:22:01");
+        assert_eq!(
+            ts.datetime.format("%m-%d %H:%M:%S").to_string(),
+            "01-15 14:22:01"
+        );
     }
 
     #[test]
