@@ -143,6 +143,18 @@ curl -LO https://github.com/ctrlb-hq/ctrlb-decompose/releases/download/v0.1.0/ct
 sudo dpkg -i ctrlb-decompose_0.1.0-1_amd64.deb
 ```
 
+### Windows (PowerShell)
+
+Install the latest Windows binary with the generated PowerShell installer:
+
+```powershell
+irm https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest/download/ctrlb-decompose-installer.ps1 | iex
+```
+
+Alternatively, download the `x86_64-pc-windows-msvc` ZIP archive from the
+[latest release](https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest),
+extract it, and add its directory to `PATH`.
+
 ### Build from source
 
 ```bash
@@ -151,6 +163,8 @@ cd ctrlb-decompose
 cargo build --release
 # Binary at target/release/ctrlb-decompose
 ```
+
+On Windows, the executable is `target\release\ctrlb-decompose.exe`.
 
 ---
 
@@ -171,6 +185,16 @@ ctrlb-decompose --json app.log
 
 # Top 10 patterns with 3 example lines each
 ctrlb-decompose --top 10 --context 3 app.log
+```
+
+PowerShell equivalent:
+
+```powershell
+# Pipe from stdin
+Get-Content .\server.log | ctrlb-decompose.exe
+
+# Read from a file
+ctrlb-decompose.exe .\server.log
 ```
 
 ### Options
