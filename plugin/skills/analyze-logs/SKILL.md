@@ -18,7 +18,7 @@ Analyze log files or raw log text using [ctrlb-decompose](https://github.com/ctr
 ## Workflow
 
 1. Gate large pastes — redirect to file path if volume is high
-2. Check if `ctrlb-decompose` is installed; install if not
+2. Check if `decompose` is installed; install if not
 3. Run analysis on the file or pasted content
 4. Interpret results — lead with problems, surface anomalies, suggest next steps
 
@@ -30,7 +30,7 @@ If the user signals they are about to paste log content (e.g. "here are my logs"
 
 > About how many lines are you sharing? For more than ~100 lines, save to a file and share the path — it keeps context clean and ctrlb-decompose handles files directly:
 > ```bash
-> ctrlb-decompose --llm --top 20 /path/to/your.log
+> decompose --llm --top 20 /path/to/your.log
 > ```
 
 Proceed with pasted content only if the user insists or the volume is clearly small (a handful of lines).
@@ -42,7 +42,7 @@ Proceed with pasted content only if the user insists or the volume is clearly sm
 ## Step 1 — Verify Installation
 
 ```bash
-which ctrlb-decompose
+which decompose
 ```
 
 If found → skip to Step 2.
@@ -83,7 +83,7 @@ cat /etc/os-release
 |--------|----------------|
 | Debian / Ubuntu (`ID=debian`, `ID=ubuntu`, or `ID_LIKE` contains `debian`) | `curl -LO https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest/download/ctrlb-decompose_amd64.deb && sudo dpkg -i ctrlb-decompose_amd64.deb` |
 | RHEL / Fedora / CentOS (`ID` is `rhel`, `fedora`, or `centos`) | `curl -LO https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest/download/ctrlb-decompose_amd64.rpm && sudo rpm -i ctrlb-decompose_amd64.rpm` |
-| Other Linux | `curl -LO https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest/download/ctrlb-decompose-linux-x86_64 && chmod +x ctrlb-decompose-linux-x86_64 && sudo mv ctrlb-decompose-linux-x86_64 /usr/local/bin/ctrlb-decompose` |
+| Other Linux | `curl -LO https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest/download/ctrlb-decompose-linux-x86_64 && chmod +x ctrlb-decompose-linux-x86_64 && sudo mv ctrlb-decompose-linux-x86_64 /usr/local/bin/decompose` |
 
 ### Fallback — Build from Source
 
@@ -103,11 +103,11 @@ Clone and build:
 git clone https://github.com/ctrlb-hq/ctrlb-decompose.git /tmp/ctrlb-decompose-build \
   && cd /tmp/ctrlb-decompose-build \
   && cargo build --release \
-  && sudo cp target/release/ctrlb-decompose /usr/local/bin/ctrlb-decompose \
+  && sudo cp target/release/decompose /usr/local/bin/decompose \
   && cd / && rm -rf /tmp/ctrlb-decompose-build
 ```
 
-Confirm with `which ctrlb-decompose`, then continue to Step 2.
+Confirm with `which decompose`, then continue to Step 2.
 
 ---
 
@@ -115,15 +115,15 @@ Confirm with `which ctrlb-decompose`, then continue to Step 2.
 
 **File path provided:**
 ```bash
-ctrlb-decompose --llm --top 20 "$FILE_PATH"
+decompose --llm --top 20 "$FILE_PATH"
 ```
 
 **Pasted log text:** Use the Write tool to save content to `/tmp/ctrlb_input.log` (handles multi-line text, special characters, and quotes correctly), then:
 ```bash
-ctrlb-decompose --llm --top 20 /tmp/ctrlb_input.log && rm /tmp/ctrlb_input.log
+decompose --llm --top 20 /tmp/ctrlb_input.log && rm /tmp/ctrlb_input.log
 ```
 
-Use `--top 20` by default. Increase to `--top 50` if the user wants more patterns. For all available flags and options, run `ctrlb-decompose --help`.
+Use `--top 20` by default. Increase to `--top 50` if the user wants more patterns. For all available flags and options, run `decompose --help`.
 
 ---
 

@@ -1,8 +1,9 @@
 use std::process::Command;
 
+const CLI_PATH: &str = env!("CARGO_BIN_EXE_decompose");
+
 fn run_cli(args: &[&str]) -> (String, String, bool) {
-    let output = Command::new("cargo")
-        .args(["run", "--quiet", "--"])
+    let output = Command::new(CLI_PATH)
         .args(args)
         .output()
         .expect("failed to execute");
@@ -26,7 +27,7 @@ fn test_llm_output_sample_log() {
     let (stdout, _, success) = run_cli(&["--llm", "tests/fixtures/sample.log"]);
     assert!(success);
     assert!(stdout.contains("## Log Analysis:"));
-    assert!(stdout.contains("### Patterns"));
+    assert!(stdout.contains("### Critical Patterns"));
 }
 
 #[test]
@@ -71,8 +72,8 @@ fn test_quiet_suppresses_stderr() {
 
 #[test]
 fn test_stdin_input() {
-    let output = Command::new("cargo")
-        .args(["run", "--quiet", "--", "--no-banner", "-q", "-"])
+    let output = Command::new(CLI_PATH)
+        .args(["--no-banner", "-q", "-"])
         .stdin(std::process::Stdio::piped())
         .stdout(std::process::Stdio::piped())
         .stderr(std::process::Stdio::piped())

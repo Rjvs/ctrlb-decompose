@@ -1,6 +1,6 @@
 use crate::extraction::clp::core::{
-    EightByteEncodedVariable, EncodedVariable, VariablePlaceholder, encode_float_string,
-    encode_integer_string, escape_and_append_const_to_logtype, get_bounds_of_next_var,
+    encode_float_string, encode_integer_string, escape_and_append_const_to_logtype,
+    get_bounds_of_next_var, EightByteEncodedVariable, EncodedVariable, VariablePlaceholder,
 };
 
 #[derive(Debug, Clone)]
@@ -124,7 +124,7 @@ pub fn encode_message_into<T: EncodedVariable>(
     }
 }
 
-/// Thread-local encoding context for better performance in single-threaded scenarios
+// Thread-local encoding context for better performance in single-threaded scenarios
 thread_local! {
     static THREAD_LOCAL_ENCODE_CONTEXT: std::cell::RefCell<EncodingContext<EightByteEncodedVariable>> =
         std::cell::RefCell::new(EncodingContext::new(2048, 128));
@@ -192,8 +192,7 @@ mod tests {
         let mut context = EncodingContext::<EightByteEncodedVariable>::new(512, 32);
 
         // Test message with different variable types
-        let message =
-            "User john.doe processed payment $123.45 at timestamp 1640995200 with session abc123";
+        let message = "User user=john.doe processed payment $123.45 at timestamp 1640995200 with session=abc123";
         let (logtype, encoded_vars, dictionary_vars) = context.encode_message(message);
 
         println!("Message: {}", message);
@@ -201,7 +200,7 @@ mod tests {
         println!("Encoded vars count: {}", encoded_vars.len());
         println!("Dictionary vars: {:?}", dictionary_vars);
 
-        // Should have both encoded variables (numbers) and dictionary variables (strings)
+        // Key/value strings are dictionary variables; numbers are encoded variables.
         assert!(encoded_vars.len() > 0);
         assert!(dictionary_vars.len() > 0);
         assert!(dictionary_vars.contains(&"john.doe".to_string()));
@@ -370,7 +369,7 @@ mod tests {
         assert!(after_resize_stats.dictionary_vars_capacity >= 200);
 
         // Test that it still works after resize
-        let message = "Test message ID=123 with user test@example.com";
+        let message = "Test message ID=123 with user=test_user";
         let (logtype, encoded_vars, dictionary_vars) = context.encode_message(message);
 
         assert!(!logtype.is_empty());

@@ -57,8 +57,8 @@ pub struct NumericStats {
     sketch: DDSketch,
 }
 
-impl NumericStats {
-    pub fn new() -> Self {
+impl Default for NumericStats {
+    fn default() -> Self {
         NumericStats {
             count: 0,
             sum: 0.0,
@@ -66,6 +66,12 @@ impl NumericStats {
             max: f64::MIN,
             sketch: DDSketch::new(DDSketchConfig::defaults()),
         }
+    }
+}
+
+impl NumericStats {
+    pub fn new() -> Self {
+        Self::default()
     }
 
     pub fn update(&mut self, value: f64) {
@@ -77,7 +83,7 @@ impl NumericStats {
         if value > self.max {
             self.max = value;
         }
-        let _ = self.sketch.add(value);
+        self.sketch.add(value);
     }
 
     pub fn mean(&self) -> f64 {
@@ -95,6 +101,7 @@ impl NumericStats {
 
 // --- CategoricalStats ---
 
+#[derive(Default)]
 pub struct CategoricalStats {
     pub total_count: u64,
     exact_counts: HashMap<String, u64>,
@@ -105,13 +112,7 @@ pub struct CategoricalStats {
 
 impl CategoricalStats {
     pub fn new() -> Self {
-        CategoricalStats {
-            total_count: 0,
-            exact_counts: HashMap::new(),
-            hll: None,
-            cached_unique: 0,
-            capped: false,
-        }
+        Self::default()
     }
 
     pub fn update(&mut self, value: &str) {
@@ -153,7 +154,7 @@ impl CategoricalStats {
             .iter()
             .map(|(k, v)| (k.clone(), *v))
             .collect();
-        entries.sort_by(|a, b| b.1.cmp(&a.1));
+        entries.sort_by_key(|(_, count)| std::cmp::Reverse(*count));
         entries.truncate(k);
         entries
             .into_iter()
@@ -242,10 +243,10 @@ fn parse_numeric_value(raw: &str) -> Option<f64> {
         ("h", 3_600_000.0),
     ];
     for (suffix, multiplier) in suffixes {
-        if let Some(num_str) = raw.strip_suffix(suffix) {
-            if let Ok(v) = num_str.parse::<f64>() {
-                return Some(v * multiplier);
-            }
+        if let Some(num_str) = raw.strip_suffix(suffix)
+            && let Ok(v) = num_str.parse::<f64>()
+        {
+            return Some(v * multiplier);
         }
     }
     None
@@ -389,7 +390,7 @@ impl PatternStore {
     /// Patterns sorted by count descending
     pub fn sorted_patterns(&self) -> Vec<&PatternStats> {
         let mut patterns: Vec<_> = self.patterns.values().collect();
-        patterns.sort_by(|a, b| b.count.cmp(&a.count));
+        patterns.sort_by_key(|pattern| std::cmp::Reverse(pattern.count));
         patterns
     }
 

@@ -5,7 +5,7 @@
 Turn millions of noisy log lines into a handful of actionable patterns — with typed variables, quantile stats, anomaly flags, and severity scoring. Runs as a CLI, in the browser via WASM, or as a Rust library.
 
 ```
-$ cat server.log | ctrlb-decompose
+$ cat server.log | decompose
 
 ┌────────────────────────────────────────────────────────────────────┐
 │ ctrlb-decompose: 1,247,831 lines -> 43 patterns (99.9% reduction) │
@@ -143,14 +143,28 @@ curl -LO https://github.com/ctrlb-hq/ctrlb-decompose/releases/download/v0.1.0/ct
 sudo dpkg -i ctrlb-decompose_0.1.0-1_amd64.deb
 ```
 
+### Windows (PowerShell)
+
+Install the latest Windows binary with the generated PowerShell installer:
+
+```powershell
+irm https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest/download/ctrlb-decompose-installer.ps1 | iex
+```
+
+Alternatively, download the `x86_64-pc-windows-msvc` ZIP archive from the
+[latest release](https://github.com/ctrlb-hq/ctrlb-decompose/releases/latest),
+extract it, and add its directory to `PATH`.
+
 ### Build from source
 
 ```bash
 git clone https://github.com/ctrlb-hq/ctrlb-decompose.git
 cd ctrlb-decompose
 cargo build --release
-# Binary at target/release/ctrlb-decompose
+# Binary at target/release/decompose
 ```
+
+On Windows, the executable is `target\release\decompose.exe`.
 
 ---
 
@@ -158,25 +172,35 @@ cargo build --release
 
 ```bash
 # Pipe from stdin
-cat /var/log/syslog | ctrlb-decompose
+cat /var/log/syslog | decompose
 
 # Read from file
-ctrlb-decompose server.log
+decompose server.log
 
 # LLM-optimized output (compact, token-efficient)
-ctrlb-decompose --llm app.log
+decompose --llm app.log
 
 # JSON output
-ctrlb-decompose --json app.log
+decompose --json app.log
 
 # Top 10 patterns with 3 example lines each
-ctrlb-decompose --top 10 --context 3 app.log
+decompose --top 10 --context 3 app.log
+```
+
+PowerShell equivalent:
+
+```powershell
+# Pipe from stdin
+Get-Content .\server.log | decompose.exe
+
+# Read from a file
+decompose.exe .\server.log
 ```
 
 ### Options
 
 ```
-ctrlb-decompose [OPTIONS] [FILE]
+decompose [OPTIONS] [FILE]
 
 Arguments:
   [FILE]          Log file path (reads stdin if omitted or "-")
