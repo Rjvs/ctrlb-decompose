@@ -94,10 +94,11 @@ impl EncodedVariable for EightByteEncodedVariable {
 
 /// Function to check if a character is a delimiter
 fn is_delim(c: char) -> bool {
-    // Everything except "+-.0-9A-Z\_a-z" is a delimiter
+    // Everything except "+-.@0-9A-Z\_a-z" is a delimiter
     !(c == '+'
         || c == '-'
         || c == '.'
+        || c == '@'
         || c.is_ascii_digit()
         || c.is_ascii_uppercase()
         || c == '_'
@@ -187,9 +188,12 @@ pub fn get_bounds_of_next_var(
         // - it contains a decimal digit, or
         // - it's directly preceded by '=' and contains an alphabet char, or
         // - it could be a multi-digit hex value
+        // - it contains punctuation commonly used in dictionary values
         if contains_decimal_digit
             || (preceded_by_equals && contains_alphabet)
             || could_be_multi_digit_hex_value(variable)
+            || variable.contains('.')
+            || variable.contains('@')
         {
             break;
         }
@@ -245,6 +249,7 @@ pub fn get_bounds_of_next_var(
 //         // - it contains a decimal digit, or
 //         // - it's directly preceded by '=' and contains an alphabet char, or
 //         // - it could be a multi-digit hex value
+//         // - it contains punctuation commonly used in dictionary values
 //         if contains_decimal_digit ||
 //            (begin_pos > 0 && msg_chars[begin_pos - 1] == '=' && contains_alphabet) ||
 //            could_be_multi_digit_hex_value(variable) {
