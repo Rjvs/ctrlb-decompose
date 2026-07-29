@@ -55,25 +55,19 @@ static RE_UUID: Lazy<Regex> = Lazy::new(|| {
         .unwrap()
 });
 
-static RE_IPV4: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d+)?$").unwrap()
-});
+static RE_IPV4: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}(:\d+)?$").unwrap());
 
-static RE_IPV6: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"^([0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}$").unwrap()
-});
+static RE_IPV6: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"^([0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F]{0,4}$").unwrap());
 
-static RE_DURATION: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"^-?\d+\.?\d*(ns|us|µs|ms|s|m|h)$").unwrap()
-});
+static RE_DURATION: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"^-?\d+\.?\d*(ns|us|µs|ms|s|m|h)$").unwrap());
 
-static RE_ISO_TIMESTAMP: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}").unwrap()
-});
+static RE_ISO_TIMESTAMP: Lazy<Regex> =
+    Lazy::new(|| Regex::new(r"^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}").unwrap());
 
-static RE_HEX_ID: Lazy<Regex> = Lazy::new(|| {
-    Regex::new(r"^(0x)?[0-9a-fA-F]{4,}$").unwrap()
-});
+static RE_HEX_ID: Lazy<Regex> = Lazy::new(|| Regex::new(r"^(0x)?[0-9a-fA-F]{4,}$").unwrap());
 
 /// Classify a raw variable string into a VarType.
 /// Order matters: more specific patterns are checked first.
@@ -129,7 +123,10 @@ pub fn classify_variable(value: &str) -> VarType {
     if RE_HEX_ID.is_match(value) {
         // Make sure it actually contains a-f chars (otherwise it's just a number)
         let hex_part = value.strip_prefix("0x").unwrap_or(value);
-        if hex_part.chars().any(|c| c.is_ascii_hexdigit() && !c.is_ascii_digit()) {
+        if hex_part
+            .chars()
+            .any(|c| c.is_ascii_hexdigit() && !c.is_ascii_digit())
+        {
             return VarType::HexID;
         }
     }
@@ -545,11 +542,7 @@ impl Drain {
             }
         }
 
-        if max_sim >= sim_th {
-            max_cluster
-        } else {
-            None
-        }
+        if max_sim >= sim_th { max_cluster } else { None }
     }
 
     fn get_seq_distance(
@@ -910,10 +903,7 @@ mod tests {
             classify_variable("2024-01-15T14:22:01.123Z"),
             VarType::Timestamp
         );
-        assert_eq!(
-            classify_variable("2024-01-15 14:22:01"),
-            VarType::Timestamp
-        );
+        assert_eq!(classify_variable("2024-01-15 14:22:01"), VarType::Timestamp);
     }
 
     #[test]
@@ -930,13 +920,16 @@ mod tests {
 
         // Train with similar lines to establish a pattern
         drain.train("Request from 10.0.1.15 completed in 45ms status=200");
-        let parsed =
-            drain.extract_template_and_vars("Request from 192.168.1.1 completed in 100ms status=500");
+        let parsed = drain
+            .extract_template_and_vars("Request from 192.168.1.1 completed in 100ms status=500");
 
         // Should have variables extracted with types
         assert!(!parsed.variables.is_empty());
         // Check that IP is classified correctly
-        let ip_var = parsed.variables.iter().find(|v| v.var_type == VarType::IPv4);
+        let ip_var = parsed
+            .variables
+            .iter()
+            .find(|v| v.var_type == VarType::IPv4);
         assert!(ip_var.is_some());
     }
 }

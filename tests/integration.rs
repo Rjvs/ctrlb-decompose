@@ -49,12 +49,7 @@ fn test_top_flag_limits_patterns() {
 
 #[test]
 fn test_context_includes_examples() {
-    let (stdout, _, success) = run_cli(&[
-        "--json",
-        "--context",
-        "2",
-        "tests/fixtures/sample.log",
-    ]);
+    let (stdout, _, success) = run_cli(&["--json", "--context", "2", "tests/fixtures/sample.log"]);
     assert!(success);
     let parsed: serde_json::Value = serde_json::from_str(&stdout).expect("invalid JSON");
     let patterns = parsed["patterns"].as_array().unwrap();
