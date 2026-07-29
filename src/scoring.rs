@@ -111,11 +111,9 @@ fn match_keyword_weight(template: &str, weights: &HashMap<&str, f64>) -> f64 {
     let mut found = false;
 
     for token in &tokens {
-        if let Some(&w) = weights.get(token.as_str()) {
-            if !found || w > max_weight {
-                max_weight = w;
-                found = true;
-            }
+        if let Some(&w) = weights.get(token.as_str()) && (!found || w > max_weight) {
+            max_weight = w;
+            found = true;
         }
     }
 

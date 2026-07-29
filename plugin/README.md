@@ -19,14 +19,14 @@ Just ask Claude to analyze logs — the skill triggers automatically:
 - "What are the most common patterns in this log file?"
 - "Summarize these logs:" followed by pasted log lines
 
-If `ctrlb-decompose` is not installed on your system, Claude will detect your OS
+If `decompose` is not installed on your system, Claude will detect your OS
 and walk you through installation (Homebrew, apt/rpm package, or binary download).
 If those fail, it can build from source using the Rust toolchain.
 
 ## What the skill does
 
-1. Checks if `ctrlb-decompose` is installed; installs it if not
-2. Runs `ctrlb-decompose --llm` on the log file or pasted text
+1. Checks if `decompose` is installed; installs it if not
+2. Runs `decompose --llm` on the log file or pasted text
 3. Interprets the output — surfaces errors first, explains anomalies, summarizes variable patterns
 
 ## Manual install of ctrlb-decompose

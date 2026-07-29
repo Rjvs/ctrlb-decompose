@@ -124,7 +124,7 @@ pub fn encode_message_into<T: EncodedVariable>(
     }
 }
 
-/// Thread-local encoding context for better performance in single-threaded scenarios
+// Thread-local encoding context for better performance in single-threaded scenarios
 thread_local! {
     static THREAD_LOCAL_ENCODE_CONTEXT: std::cell::RefCell<EncodingContext<EightByteEncodedVariable>> =
         std::cell::RefCell::new(EncodingContext::new(2048, 128));

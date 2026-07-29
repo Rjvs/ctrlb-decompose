@@ -1,5 +1,3 @@
-use std::mem;
-
 /// Variable placeholder types
 #[repr(u8)]
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -38,11 +36,11 @@ impl EncodedVariable for FourByteEncodedVariable {
     const MAX_REPRESENTABLE_DIGITS: usize = 8;
 
     fn from_bits(bits: u32) -> Self {
-        unsafe { mem::transmute(bits) }
+        u32::cast_signed(bits)
     }
 
     fn to_bits(self) -> u32 {
-        unsafe { mem::transmute(self) }
+        i32::cast_unsigned(self)
     }
 
     fn as_u64(digits: Self::DigitsType) -> u64 {
@@ -68,11 +66,11 @@ impl EncodedVariable for EightByteEncodedVariable {
     const MAX_REPRESENTABLE_DIGITS: usize = 16;
 
     fn from_bits(bits: u64) -> Self {
-        unsafe { mem::transmute(bits) }
+        u64::cast_signed(bits)
     }
 
     fn to_bits(self) -> u64 {
-        unsafe { mem::transmute(self) }
+        i64::cast_unsigned(self)
     }
 
     fn as_u64(digits: Self::DigitsType) -> u64 {
@@ -124,7 +122,7 @@ fn could_be_multi_digit_hex_value(s: &str) -> bool {
 /// Function to get the bounds of the next variable in a string
 pub fn get_bounds_of_next_var(
     msg: &str,
-    mut begin_pos: usize,
+    _begin_pos: usize,
     mut end_pos: usize,
 ) -> Option<(usize, usize)> {
     // Ensure we start from a valid character boundary
@@ -138,13 +136,13 @@ pub fn get_bounds_of_next_var(
     }
 
     loop {
-        begin_pos = end_pos;
+        let mut begin_pos = end_pos;
 
         // Find next non-delimiter using char_indices for proper UTF-8 handling
         let mut found_non_delim = false;
         for (offset, c) in msg[begin_pos..].char_indices() {
             if !is_delim(c) {
-                begin_pos = begin_pos + offset;
+                begin_pos += offset;
                 found_non_delim = true;
                 break;
             }
@@ -179,7 +177,7 @@ pub fn get_bounds_of_next_var(
         // Check if preceded by '=' character
         let preceded_by_equals = if begin_pos > 0 {
             // Get the character just before begin_pos
-            msg[..begin_pos].chars().last() == Some('=')
+            msg[..begin_pos].ends_with('=')
         } else {
             false
         };
@@ -195,18 +193,11 @@ pub fn get_bounds_of_next_var(
             || variable.contains('.')
             || variable.contains('@')
         {
-            break;
+            return Some((begin_pos, end_pos));
         }
     }
-
-    if begin_pos < msg.len() {
-        Some((begin_pos, end_pos))
-    } else {
-        None
-    }
 }
-
-/// Function to get the bounds of the next variable in a string
+// Function to get the bounds of the next variable in a string
 // fn get_bounds_of_next_var(msg: &str, mut begin_pos: usize, mut end_pos: usize) -> Option<(usize, usize)> {
 //     let msg_chars: Vec<char> = msg.chars().collect();
 //     let msg_length = msg_chars.len();

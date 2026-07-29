@@ -13,6 +13,10 @@ exclude = ["tests/", "benches/"]
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[[bin]]
+name = "decompose"
+path = "src/main.rs"
+
 [features]
 default = ["cli"]
 cli = ["dep:clap", "dep:colored"]
@@ -56,12 +60,12 @@ extended-description = "Compresses raw log lines into structural patterns with s
 section = "utils"
 priority = "optional"
 assets = [
-    ["target/release/ctrlb-decompose", "usr/bin/", "755"],
+    ["target/release/decompose", "usr/bin/", "755"],
 ]
 
 [package.metadata.generate-rpm]
 assets = [
-    { source = "target/release/ctrlb-decompose", dest = "/usr/bin/ctrlb-decompose", mode = "0755" },
+    { source = "target/release/decompose", dest = "/usr/bin/decompose", mode = "0755" },
     { source = "LICENSE", dest = "/usr/share/licenses/ctrlb-decompose/LICENSE", mode = "0644" },
 ]
 

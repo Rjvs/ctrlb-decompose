@@ -182,10 +182,7 @@ fn detect_lag_correlation(a: &[u64], b: &[u64], min_lag: usize, max_lag: usize) 
     for lag in min_lag..=max_lag {
         let shifted_b = &b[lag..n];
         let trimmed_a = &a[..n - lag];
-        let r = pearson_correlation(
-            &trimmed_a.iter().copied().collect::<Vec<_>>(),
-            &shifted_b.iter().copied().collect::<Vec<_>>(),
-        );
+        let r = pearson_correlation(trimmed_a, shifted_b);
         if r > 0.7 {
             return Some(lag);
         }
